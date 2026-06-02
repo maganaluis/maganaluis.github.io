@@ -1,0 +1,51 @@
+---
+// A highlighted note/tip/warning box for important asides in a build log.
+//   <Callout type="warning" title="Check your prop direction">
+//     Reversed props will flip the drone on takeoff.
+//   </Callout>
+interface Props {
+  type?: 'note' | 'tip' | 'warning';
+  title?: string;
+}
+const { type = 'note', title } = Astro.props;
+const icons = { note: 'ℹ️', tip: '💡', warning: '⚠️' } as const;
+---
+<aside class={`callout callout-${type}`}>
+  <p class="callout-title">
+    <span aria-hidden="true">{icons[type]}</span>
+    {title ?? type.charAt(0).toUpperCase() + type.slice(1)}
+  </p>
+  <div class="callout-body">
+    <slot />
+  </div>
+</aside>
+
+<style>
+  .callout {
+    margin: 1.5rem 0;
+    padding: 0.9rem 1.1rem;
+    border-radius: 10px;
+    border: 1px solid var(--border, #e5e7eb);
+    border-left-width: 4px;
+    background: var(--surface-muted, #f8fafc);
+  }
+  .callout-note {
+    border-left-color: #3b82f6;
+  }
+  .callout-tip {
+    border-left-color: #10b981;
+  }
+  .callout-warning {
+    border-left-color: #f59e0b;
+  }
+  .callout-title {
+    margin: 0 0 0.35rem;
+    font-weight: 700;
+    display: flex;
+    gap: 0.45rem;
+    align-items: center;
+  }
+  .callout-body :global(p:last-child) {
+    margin-bottom: 0;
+  }
+</style>

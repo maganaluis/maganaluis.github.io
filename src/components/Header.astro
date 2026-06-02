@@ -1,0 +1,44 @@
+---
+import { SITE_TITLE } from '../consts';
+const base = import.meta.env.BASE_URL;
+const withBase = (p: string) => `${base}${p}`.replace(/\/{2,}/g, '/');
+---
+<header class="site-header">
+  <nav>
+    <a class="brand" href={withBase('/')} aria-label={SITE_TITLE}>LM</a>
+    <div class="links">
+      <a href={withBase('/')}>Home</a>
+      <a href={withBase('/blog/')}>Blog</a>
+      <a href={withBase('/rss.xml')}>RSS</a>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--border);
+  }
+  nav {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--text);
+  }
+  .links {
+    display: flex;
+    gap: 1.25rem;
+  }
+  .links a {
+    color: var(--text-muted);
+  }
+  .links a:hover {
+    color: var(--text);
+  }
+</style>
